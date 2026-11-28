@@ -1,0 +1,33 @@
+import streamlit as st
+import urllib.parse
+
+st.set_page_config(page_title="Kev Abonnements", page_icon="📺")
+NUMERO_VENDEUR = "22671740457"
+
+try:
+    st.image("logo.png", width=150)
+except:
+    st.write("📺")
+
+st.title("Kev Abonnements")
+st.write("Abonnements rapides - Bobo Dioulasso")
+st.write("---")
+
+abonnement = st.selectbox("Quel abonnement tu veux ?", ["Netflix", "Canal+", "Disney+", "Prime Video", "Spotify", "YouTube Premium", "Autre abonnement"])
+duree = st.selectbox("Pour combien de temps ?", ["1 Mois", "3 Mois", "6 Mois", "12 Mois"])
+nom = st.text_input("Ton nom")
+numero_client = st.text_input("Ton numéro WhatsApp")
+
+st.write("---")
+
+if st.button("💬 Commander sur WhatsApp", use_container_width=True):
+    if nom == "":
+        st.warning("Écris ton nom d'abord !")
+    else:
+        message = f"Bonjour Kev Abonnements ! Je suis {nom}. Je veux prendre l'abonnement : {abonnement} - Durée : {duree}. Mon numéro : {numero_client}. C'est combien ? Merci !"
+        lien = f"https://wa.me/{NUMERO_VENDEUR}?text={urllib.parse.quote(message)}"
+        st.link_button("👉 CLIQUE ICI POUR OUVRIR WHATSAPP", lien, use_container_width=True)
+
+st.write("---")
+st.link_button("💬 WhatsApp Direct Vendeur", f"https://wa.me/{NUMERO_VENDEUR}", use_container_width=True)
+st.write("📞 71 74 04 57")
